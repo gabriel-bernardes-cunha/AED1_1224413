@@ -4,9 +4,9 @@ Nome        : Gabriel Bernardes Cunha
 Linguagem   : C
 Problema    : https://judge.beecrowd.com/pt/problems/view/1123
 Data        : 01/12/2026
-Objetivo    : 
-Dificuldade : 
-Uso de IA   : Entender Dijkstra, realizar o grafo, entender o problema
+Objetivo    : Dado grafos e pesos, ver uma rota de menor peso
+Dificuldade : Entender a bidireção e ponderação grafal, aplicar Dijkstra.
+Uso de IA   : Entender e implementar Dijkstra, realizar o grafo, entender o problema, fazer scanf do grafo certo
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 
@@ -17,7 +17,7 @@ void Dijkstra(int n, int grafo[][n], int origem, int dist[])
     for (int i = 0; i < n; i++)
     {
         visitado[i] = 0; // A priori ninguém foi visitado;
-        dist[i] = 999;   // Distância infinita.
+        dist[i] = 99999;   // Distância infinita.
         // dist é dado em "pedágios".
     }
 
@@ -27,7 +27,7 @@ void Dijkstra(int n, int grafo[][n], int origem, int dist[])
     {
         // Menor custo para cada cidade:
 
-        int menor_dist = 999; // A priori, a distância é infinita.
+        int menor_dist = 99999; // A priori, a distância é infinita.
         int z = -1;           // A priori, não há candidatas.
 
         for (int j = 0; j < n; j++)
@@ -39,7 +39,7 @@ void Dijkstra(int n, int grafo[][n], int origem, int dist[])
             }
         }
 
-        if (z == -1 || menor_dist == 999)
+        if (z == -1 || menor_dist == 99999)
             break;
 
         visitado[z] = 1;
@@ -51,7 +51,7 @@ void Dijkstra(int n, int grafo[][n], int origem, int dist[])
 
             int p = grafo[z][j];
 
-            if (p != 999 && dist[z] + p < dist[j])
+            if (p != 99999 && dist[z] + p < dist[j])
             {
                 dist[j] = dist[z] + p;
             }
@@ -78,7 +78,7 @@ int main()
         {
             for (int j = 0; j < n_cidades_total; j++)
             {
-                grafo[i][j] = 251;
+                grafo[i][j] = 99999;
             }
         }
 
@@ -87,13 +87,26 @@ int main()
         {
             int t1, t2, p;
             scanf("%d%d%d", &t1, &t2, &p);
-            grafo[t1][t2] = p;
-            grafo[t2][t1] = p;
+
+            // Sentido t1 -> t2
+            if (t1 >= n_cidades_rota || t2 == t1 + 1)
+            {
+                if (p < grafo[t1][t2])
+                    grafo[t1][t2] = p;
+            }
+
+            // Sentido t2 -> t1
+            if (t2 >= n_cidades_rota || t1 == t2 + 1)
+            {
+                if (p < grafo[t2][t1])
+                    grafo[t2][t1] = p;
+            }
         }
 
         int d[n_cidades_total];
-
         Dijkstra(n_cidades_total, grafo, cidade_conserto, d);
+
+        printf("%d\n", d[n_cidades_rota - 1]);
     }
     return 0;
 }
