@@ -9,7 +9,7 @@ Dificuldade : Entender bubblesort
 Uso de IA   : Entender e aplicar bubblesort
 -------------------------------------------------------------------------- */
 #include <stdio.h>
-#include <string.h>
+#include <stdlib.h>
 
 int bubbleSort(int arr[], int n)
 {
@@ -48,13 +48,16 @@ int main()
         int s, L;
         scanf("%d", &L);
 
-        int v[L];
-        for (int j = 0; j < L; j++)
-            scanf("%d", &v[j]);
+        int *vetor = (int *)malloc(L * sizeof(int));
 
-        s = bubbleSort(v, L);
+        for (int j = 0; j < L; j++)
+            scanf("%d", &vetor[j]);
+
+        s = bubbleSort(vetor, L);
 
         printf("Optimal train swapping takes %d swaps.\n", s);
+
+        free(vetor);
     }
     return 0;
 }
