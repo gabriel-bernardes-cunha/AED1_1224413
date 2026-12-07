@@ -6,7 +6,7 @@ Problema    : https://judge.beecrowd.com/pt/problems/view/1383
 Data        : 20/08/2026
 Objetivo    : Realizar um resolvedor de um sudoku.
 Dificuldade : Realizar a verificação no bloco 3x3.
-Uso de IA   : 
+Uso de IA   : Não foi usada
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 
