@@ -6,7 +6,7 @@ Problema    : https://judge.beecrowd.com/pt/problems/view/1191
 Data        : 24/11/2026
 Objetivo    : Receber notações prefixa e infixa da árvore e devolver posfixa
 Dificuldade : As mesmas do 1194, são problemas muito semelhantes.
-Uso de IA   : 
+Uso de IA   : Não foi usada
 -------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
