@@ -1,8 +1,6 @@
- 1123.c //Dijkstra
-20. 1201.c
+
 21.1172.c // usando ponteiros apenas. Sem usar []
 22. 1557.c // usando alocação dinâmica de matrizes
-23. 1069.c //usando pilhas
 
 Extras:
 
