@@ -1,0 +1,34 @@
+1. 1080.c
+2. 1383.c
+3. 1080b.c //usando alocação dinâmica de vetores
+4. 1383b.c //usando alocação dinâmica de matrizes
+5. 1110.c //usando lista encadeada
+6. 1068.c //usando pilha
+Desafio: 1340.c (O desafio não é obrigatório.)
+7. 2448.c //usando busca binária
+8. 1062.c  //usando pilha
+9. 1077.c
+10. 1195.c
+11. 1194.c
+12.. 1200.c
+13. 1466.c 
+14. 1082.c
+15. 1610.c
+16. 1076.c
+17. 1191.c
+18. 1466.c
+19. 1123.c //Dijkstra
+20. 1201.c
+21.1172.c // usando ponteiros apenas. Sem usar []
+22. 1557.c // usando alocação dinâmica de matrizes
+23. 1069.c //usando pilhas
+
+Extras:
+
+24. 1162.c
+25. 1548.c
+26. 1256.c
+27. 1025.c
+28. 1081.c //difícil
+29. 1085.c //difícil
+30. 1148.c //difícil
