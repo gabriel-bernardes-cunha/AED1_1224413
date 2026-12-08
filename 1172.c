@@ -17,7 +17,7 @@ int main()
  
     for (int i = 0; i < 10; i++)
     {
-        scanf("%d",&X[i]);
+        scanf("%d", p + i);
         if (*(p + i) <= 0)
             *(p + i) = 1;
     }
