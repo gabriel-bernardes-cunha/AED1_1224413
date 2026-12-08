@@ -37,16 +37,20 @@ void Quicksort(int p, int r, int v[]) {
     }
 }
 
-int busca(int x, int n, int v[]) {
+int busca(int x, int n, int v[]) 
+{
     int fundo = -1;
     int teto = n;
     int m;
 
-    while (fundo < teto - 1) {
+    while (fundo < teto - 1) 
+    {
         m = (fundo + teto) / 2;
-        if (v[m] < x) {
+        if (v[m] < x) 
+        {
             fundo = m;
-        } else {
+        } 
+        else {
             teto = m;
         }
     }
@@ -60,17 +64,14 @@ int main(void) {
     int v[100005];
 
     while (scanf("%d %d", &n, &q) == 2) {
-        if (n == 0 && q == 0) {
+        if (n == 0 && q == 0)
             break;
-        }
 
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++)
             scanf("%d", &v[i]);
-        }
 
-        if (n > 0) {
+        if (n > 0) 
             Quicksort(0, n - 1, v);
-        }
 
         printf("CASE# %d:\n", caso);
         caso++;
@@ -80,9 +81,12 @@ int main(void) {
             scanf("%d", &x);
 
             int pos = busca(x, n, v);
-            if (pos < n && v[pos] == x) {
+            if (pos < n && v[pos] == x) 
+            {
                 printf("%d found at %d\n", x, pos + 1);
-            } else {
+            } 
+            else 
+            {
                 printf("%d not found\n", x);
             }
         }
