@@ -9,12 +9,12 @@ Dificuldade : Como fazer plenamente em ponteiros
 Uso de IA   : Para verificar como um vetor seria em ponteiros.
 -------------------------------------------------------------------------- */
 #include <stdio.h>
- 
-int main() 
+#include <stdlib.h>
+
+int main()
 {
-    int X[10];
-    int *p = X;
- 
+    int *p = (int *)malloc(10 * sizeof(int));
+
     for (int i = 0; i < 10; i++)
     {
         scanf("%d", p + i);
@@ -23,7 +23,8 @@ int main()
     }
     for (int i = 0; i < 10; i++)
     {
-        printf("X[%d] = %d\n",i,*(p + i));
+        printf("X[%d] = %d\n", i, *(p + i));
     }
+    free(p);
     return 0;
 }
